@@ -15,11 +15,10 @@ if st.button("Audit Video"):
     else:
         try:
             genai.configure(api_key=api_key)
-            # Model ko hum yahan 'gemini-1.5-flash' hi rakhenge
-            model = genai.GenerativeModel('gemini-1.5pro-latest')
+            # Yahan hum 'gemini-pro' ka use kar rahe hain
+            model = genai.GenerativeModel('gemini-pro')
             
-            # Prompt ko simple rakha hai taaki error na aaye
-            prompt = f"Aap ek expert viral content creator ho. Topic/Video: {video_link} ko analyze karke 3 best viral tips dein."
+            prompt = f"Aap ek expert viral content creator ho. Topic: {video_link} ko analyze karke 3 best viral tips dein."
             
             with st.spinner("Analysis ho raha hai..."):
                 response = model.generate_content(prompt)
@@ -27,5 +26,5 @@ if st.button("Audit Video"):
                 st.write(response.text)
                 
         except Exception as e:
-            st.error("Error aaya! Shayad API Key mein galti hai ya Google ka access nahi mil raha.")
+            st.error("Error aaya! Check karo ki API key sahi hai.")
             st.write(f"Detail error: {e}")
