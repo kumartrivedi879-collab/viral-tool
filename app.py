@@ -16,7 +16,7 @@ if st.button("Audit Video"):
         try:
             genai.configure(api_key=api_key)
             # Model ko hum yahan 'gemini-1.5-flash' hi rakhenge
-            model = genai.GenerativeModel('gemini-1.5-flash')
+            model = genai.GenerativeModel('gemini-1.5pro-latest')
             
             # Prompt ko simple rakha hai taaki error na aaye
             prompt = f"Aap ek expert viral content creator ho. Topic/Video: {video_link} ko analyze karke 3 best viral tips dein."
