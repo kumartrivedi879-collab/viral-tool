@@ -9,15 +9,23 @@ video_link = st.text_input("Video ka URL ya topic daalen:")
 
 if st.button("Audit Video"):
     if not api_key:
-        st.error("Pehle apni Google API Key dalen!")
+        st.error("Pehle apni API Key dalen!")
     elif not video_link:
-        st.error("Video link ya topic to likho bhai!")
+        st.error("Link ya topic to likho!")
     else:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-1.5-flash')
-        prompt = f"Aap ek expert viral content creator ho. Is video/topic: {video_link} ko analyze karo aur batao ki isse viral kaise banayein? Hook, quality, aur engagement ke liye 3-4 actionable tips do."
-        
-        with st.spinner("AI analysis kar raha hai..."):
-            response = model.generate_content(prompt)
-            st.subheader("💡 Analysis Report:")
-            st.write(response.text)
+        try:
+            genai.configure(api_key=api_key)
+            # Model ko hum yahan 'gemini-1.5-flash' hi rakhenge
+            model = genai.GenerativeModel('gemini-1.5-flash')
+            
+            # Prompt ko simple rakha hai taaki error na aaye
+            prompt = f"Aap ek expert viral content creator ho. Topic/Video: {video_link} ko analyze karke 3 best viral tips dein."
+            
+            with st.spinner("Analysis ho raha hai..."):
+                response = model.generate_content(prompt)
+                st.subheader("💡 Analysis Report:")
+                st.write(response.text)
+                
+        except Exception as e:
+            st.error("Error aaya! Shayad API Key mein galti hai ya Google ka access nahi mil raha.")
+            st.write(f"Detail error: {e}")
